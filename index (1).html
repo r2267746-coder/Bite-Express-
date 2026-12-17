@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bite Express — Digital Loyalty Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-card: #141414;
+      --bg-elevated: #1e1e1e;
+      --fire-red: #ff2a2a;
+      --fire-orange: #ff5e00;
+      --fire-glow: rgba(255, 42, 42, 0.35);
+      --text-main: #ffffff;
+      --text-muted: #a3a3a3;
+      --border: #2a2a2a;
+      --success: #22c55e;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1f0a0a 0%, var(--bg-dark) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 48px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+    }
+
+    /* Header */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 42, 42, 0.12);
+      border: 1px solid rgba(255, 42, 42, 0.35);
+      color: var(--fire-red);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff 0%, #ff5e00 55%, #ff2a2a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--fire-red);
+      box-shadow: 0 0 0 3px rgba(255, 42, 42, 0.18);
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--fire-red), var(--fire-orange));
+      color: #ffffff;
+      box-shadow: 0 8px 24px var(--fire-glow);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #444;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-sm {
+      padding: 9px 12px;
+      font-size: 13px;
+      width: auto;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* User Bar */
+    .user-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .user-info h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .user-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Stamp Grid */
+    .stamp-progress-text {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .stamp-count-badge {
+      background: rgba(255, 42, 42, 0.16);
+      color: #ff6b6b;
+      border: 1px solid rgba(255, 42, 42, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stamp-slot {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 2px dashed #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.3s ease;
+    }
+
+    .stamp-slot .icon {
+      font-size: 22px;
+      margin-bottom: 2px;
+      opacity: 0.35;
+    }
+
+    .stamp-slot.filled {
+      border: 2px solid var(--fire-red);
+      background: linear-gradient(145deg, rgba(255, 42, 42, 0.25), rgba(255, 94, 0, 0.18));
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(255, 42, 42, 0.35);
+    }
+
+    .stamp-slot.filled .icon {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .stamp-slot.reward-slot {
+      grid-column: span 2;
+      aspect-ratio: auto;
+      padding: 12px;
+      flex-direction: row;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .reward-banner {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(22, 163, 74, 0.12));
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .reward-banner h3 {
+      color: #4ade80;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .reward-banner p {
+      font-size: 13px;
+      color: #d4d4d4;
+    }
+
+    /* Admin Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--fire-red);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .customer-list {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #101010;
+    }
+
+    .customer-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .customer-item:last-child {
+      border-bottom: none;
+    }
+
+    .customer-meta {
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .footer-actions {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .link-btn:hover {
+      color: var(--text-main);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #222;
+      color: #fff;
+      border: 1px solid var(--fire-red);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 340px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="brand-header">
+      <div class="brand-badge">🔥 Loyalty Club</div>
+      <h1 class="brand-title">BITE EXPRESS</h1>
+      <p class="brand-subtitle">Collect 7 stamps &amp; get 1 FREE Burger!</p>
+    </header>
+
+    <!-- LOGIN / REGISTER VIEW -->
+    <section id="loginView" class="card">
+      <h2 class="card-title">Customer Login / Register</h2>
+      <p class="card-desc">Apna naam aur 10-digit mobile number daal kar apna digital stamp card open karein.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="customerName">Full Name</label>
+          <input type="text" id="customerName" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="customerPhone">Mobile Number</label>
+          <input type="tel" id="customerPhone" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Open My Stamp Card</button>
+      </form>
+    </section>
+
+    <!-- LOYALTY CARD VIEW -->
+    <section id="cardView" class="card hidden">
+      <div class="user-bar">
+        <div class="user-info">
+          <h2 id="displayName">Customer</h2>
+          <p id="displayPhone">0000000000</p>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+
+      <div class="stamp-progress-text">
+        <span>Your Stamp Progress</span>
+        <span id="stampBadge" class="stamp-count-badge">0 / 7 Stamps</span>
+      </div>
+
+      <div id="stampsGrid" class="stamps-grid"></div>
+
+      <div id="rewardBanner" class="reward-banner hidden">
+        <h3>🎉 Congratulations! Free Burger Unlocked!</h3>
+        <p>Show this screen at the Bite Express counter to claim your free burger.</p>
+      </div>
+
+      <div class="btn-row">
+        <button id="addStampBtn" class="btn btn-primary">+ Add Stamp (Staff)</button>
+        <button id="redeemBtn" class="btn btn-success hidden">Claim Free Burger</button>
+      </div>
+    </section>
+
+    <!-- ADMIN / CLOUD DASHBOARD VIEW -->
+    <section id="adminView" class="card hidden">
+      <div class="user-bar">
+        <div class="user-info">
+          <h2>Cloud Admin Dashboard</h2>
+          <p>Live store loyalty overview</p>
+        </div>
+        <button id="closeAdminBtn" class="btn btn-secondary btn-sm">Back</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="statCustomers" class="stat-value">0</div>
+          <div class="stat-label">Registered</div>
+        </div>
+        <div class="stat-box">
+          <div id="statStamps" class="stat-value">0</div>
+          <div class="stat-label">Total Stamps</div>
+        </div>
+        <div class="stat-box">
+          <div id="statBurgers" class="stat-value">0</div>
+          <div class="stat-label">Free Burgers</div>
+        </div>
+      </div>
+
+      <label>Registered Customers</label>
+      <div id="customerList" class="customer-list"></div>
+
+      <div class="btn-row">
+        <button id="exportBtn" class="btn btn-secondary btn-sm" style="flex:1;">Export Backup (.json)</button>
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <button id="openAdminBtn" class="link-btn">Owner / Cloud Dashboard</button>
+    </div>
+  </div>
+
+  <!-- SECRET PIN MODAL -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 class="card-title" id="pinModalTitle">Owner Verification</h3>
+      <p class="card-desc">Enter your owner PIN to continue.</p>
+      <form id="pinForm">
+        <div class="form-group">
+          <input type="password" id="pinInput" placeholder="Enter PIN" inputmode="numeric" maxlength="6" required />
+        </div>
+        <div class="btn-row">
+          <button type="button" id="pinCancelBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Verify</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const OWNER_PIN = "1716";
+    const MAX_STAMPS = 7;
+    const STORAGE_KEY = "bite_express_loyalty_db_v1";
+    const SESSION_KEY = "bite_express_current_phone";
+
+    let db = loadDB();
+    let currentPhone = localStorage.getItem(SESSION_KEY) || null;
+    let pendingAction = null;
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        customers: {},
+        totalStampsIssued: 0,
+        totalFreeBurgers: 0
+      };
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function showView(viewId) {
+      ["loginView", "cardView", "adminView"].forEach(id => {
+        document.getElementById(id).classList.toggle("hidden", id !== viewId);
+      });
+    }
+
+    function renderCard() {
+      if (!currentPhone || !db.customers[currentPhone]) {
+        showView("loginView");
+        return;
+      }
+      const user = db.customers[currentPhone];
+      document.getElementById("displayName").textContent = user.name;
+      document.getElementById("displayPhone").textContent = user.phone;
+      document.getElementById("stampBadge").textContent = `${user.stamps} / ${MAX_STAMPS} Stamps`;
+
+      const grid = document.getElementById("stampsGrid");
+      grid.innerHTML = "";
+
+      for (let i = 1; i <= MAX_STAMPS; i++) {
+        const isReward = i === MAX_STAMPS;
+        const filled = i <= user.stamps;
+        const slot = document.createElement("div");
+        slot.className = `stamp-slot ${filled ? "filled" : ""} ${isReward ? "reward-slot" : ""}`;
+        slot.innerHTML = isReward
+          ? `<span class="icon">🍔</span><span>${filled ? "FREE BURGER!" : "7th Stamp: Free Burger"}</span>`
+          : `<span class="icon">${filled ? "🔥" : "☆"}</span><span>#${i}</span>`;
+        grid.appendChild(slot);
+      }
+
+      const rewardBanner = document.getElementById("rewardBanner");
+      const redeemBtn = document.getElementById("redeemBtn");
+      const addStampBtn = document.getElementById("addStampBtn");
+
+      if (user.stamps >= MAX_STAMPS) {
+        rewardBanner.classList.remove("hidden");
+        redeemBtn.classList.remove("hidden");
+        addStampBtn.classList.add("hidden");
+      } else {
+        rewardBanner.classList.add("hidden");
+        redeemBtn.classList.add("hidden");
+        addStampBtn.classList.remove("hidden");
+      }
+
+      showView("cardView");
+    }
+
+    function renderAdmin() {
+      const list = Object.values(db.customers);
+      document.getElementById("statCustomers").textContent = list.length;
+      document.getElementById("statStamps").textContent = db.totalStampsIssued;
+      document.getElementById("statBurgers").textContent = db.totalFreeBurgers;
+
+      const container = document.getElementById("customerList");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="customer-item"><span class="customer-meta">No customers registered yet.</span></div>`;
+      } else {
+        container.innerHTML = list
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))
+          .map(c => `
+            <div class="customer-item">
+              <div>
+                <strong>${c.name}</strong>
+                <div class="customer-meta">${c.phone} • Redeemed: ${c.redeemed || 0}</div>
+              </div>
+              <span class="stamp-count-badge">${c.stamps}/${MAX_STAMPS}</span>
+            </div>
+          `).join("");
+      }
+
+      showView("adminView");
+    }
+
+    function requestPin(title, action) {
+      pendingAction = action;
+      document.getElementById("pinModalTitle").textContent = title;
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 100);
+    }
+
+    // Event Listeners
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      if (!name || !/^\d{10}$/.test(phone)) {
+        showToast("Please enter a valid name and 10-digit mobile number.");
+        return;
+      }
+
+      if (!db.customers[phone]) {
+        db.customers[phone] = {
+          name,
+          phone,
+          stamps: 0,
+          redeemed: 0,
+          updatedAt: Date.now()
+        };
+        saveDB();
+        showToast("Welcome to Bite Express!");
+      } else {
+        db.customers[phone].name = name;
+        db.customers[phone].updatedAt = Date.now();
+        saveDB();
+        showToast("Welcome back!");
+      }
+
+      currentPhone = phone;
+      localStorage.setItem(SESSION_KEY, phone);
+      renderCard();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentPhone = null;
+      localStorage.removeItem(SESSION_KEY);
+      showView("loginView");
+    });
+
+    document.getElementById("addStampBtn").addEventListener("click", () => {
+      requestPin("Authorize Stamp", () => {
+        const user = db.customers[currentPhone];
+        if (user && user.stamps < MAX_STAMPS) {
+          user.stamps += 1;
+          user.updatedAt = Date.now();
+          db.totalStampsIssued += 1;
+          saveDB();
+          renderCard();
+          showToast(user.stamps === MAX_STAMPS ? "7 stamps complete! Free burger unlocked!" : "Stamp added successfully!");
+        }
+      });
+    });
+
+    document.getElementById("redeemBtn").addEventListener("click", () => {
+      requestPin("Authorize Redemption", () => {
+        const user = db.customers[currentPhone];
+        if (user && user.stamps >= MAX_STAMPS) {
+          user.stamps = 0;
+          user.redeemed = (user.redeemed || 0) + 1;
+          user.updatedAt = Date.now();
+          db.totalFreeBurgers += 1;
+          saveDB();
+          renderCard();
+          showToast("Free burger redeemed! Card reset to 0.");
+        }
+      });
+    });
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      requestPin("Owner Dashboard Access", () => {
+        renderAdmin();
+      });
+    });
+
+    document.getElementById("closeAdminBtn").addEventListener("click", () => {
+      if (currentPhone && db.customers[currentPhone]) {
+        renderCard();
+      } else {
+        showView("loginView");
+      }
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "bite-express-loyalty-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup downloaded!");
+    });
+
+    document.getElementById("pinCancelBtn").addEventListener("click", () => {
+      document.getElementById("pinModal").classList.remove("open");
+      pendingAction = null;
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === OWNER_PIN) {
+        document.getElementById("pinModal").classList.remove("open");
+        const action = pendingAction;
+        pendingAction = null;
+        if (action) action();
+      } else {
+        showToast("Incorrect PIN. Access denied.");
+        document.getElementById("pinInput").value = "";
+      }
+    });
+
+    // Init
+    renderCard();
+  </script>
+</body>
+</html>
